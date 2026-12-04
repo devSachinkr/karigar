@@ -38,7 +38,7 @@ async function analyzeWithGemini(file: File): Promise<GeminiAnalysis> {
   const base64 = Buffer.from(bytes).toString("base64");
   const craftExamples = crafts
     .map(
-      craft =>
+      (craft) =>
         `- ${craft.name}: ${craft.description} Visible techniques may include ${craft.techniques.join(", ")}.`,
     )
     .join("\n");
@@ -56,7 +56,7 @@ Return only valid JSON in this exact shape:
 {"status":"Category identified|Unable to Identify","category":"broad category","craftMatch":"named craft or style, or null","craftMatchType":"likely_visual_match|similar_visual_style|none","classificationConfidence":number or null,"visualSimilarity":null,"matchingIndicators":["visible clue"],"uncertainIndicators":["uncertainty"],"explanation":"..."}
 Keep craftMatch to a short name. classificationConfidence is a percentage from 0 to 100 for the broad category, not proof of the named match. Set status to Category identified when a recognizable craft category is visible. Use Unable to Identify only when no craft category can reasonably be identified. Explain why a named style is a likely match or a visual resemblance, and make uncertainty clear. Set visualSimilarity to null because no verified reference-image comparison is configured.`;
 
-  const body = JSON.stringify({
+  const body = JSON.stringify({ 
     contents: [
       {
         role: "user",

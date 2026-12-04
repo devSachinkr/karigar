@@ -35,9 +35,7 @@ export function Nav() {
               <Link href="/favorites" className="hide-mobile">
                 Favorites
               </Link>
-              <Link href="/assistant" className="hide-mobile">
-                Assistant
-              </Link>
+             
               <Link href="/admin" className="hide-mobile">
                 Admin
               </Link>
