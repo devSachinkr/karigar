@@ -12,20 +12,29 @@ export function AuthUserSync() {
     if (!isLoaded || !isSignedIn || !userId) return;
     let active = true;
     fetch("/api/auth/sync", { method: "POST" })
-      .then(async response => {
+      .then(async (response) => {
         if (!response.ok) {
           const result = await response.json().catch(() => null);
           throw new Error(result?.error || "Profile sync failed.");
         }
         if (active) setSyncError("");
       })
-      .catch(error => {
+      .catch((error) => {
         console.error("Karigar account sync failed", error);
-        if (active) setSyncError(error instanceof Error ? error.message : "Profile sync failed.");
+        if (active)
+          setSyncError(
+            error instanceof Error ? error.message : "Profile sync failed.",
+          );
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [isLoaded, isSignedIn, userId]);
 
   if (!syncError) return null;
-  return <div className="sync-alert" role="alert">{syncError}</div>;
+  return (
+    <div className="sync-alert" role="alert">
+      {syncError}
+    </div>
+  );
 }

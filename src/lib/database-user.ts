@@ -6,13 +6,19 @@ export async function ensureDatabaseUser() {
   if (!clerkUser) return null;
 
   const primaryEmail =
-    clerkUser.emailAddresses.find(email => email.id === clerkUser.primaryEmailAddressId)?.emailAddress ??
-    clerkUser.emailAddresses[0]?.emailAddress;
+    clerkUser.emailAddresses.find(
+      (email) => email.id === clerkUser.primaryEmailAddressId,
+    )?.emailAddress ?? clerkUser.emailAddresses[0]?.emailAddress;
   if (!primaryEmail) {
-    throw new Error("Your Clerk account needs a verified email address before Karigar can save your account.");
+    throw new Error(
+      "Your Clerk account needs a verified email address before Karigar can save your account.",
+    );
   }
 
-  const name = clerkUser.fullName?.trim() || [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || null;
+  const name =
+    clerkUser.fullName?.trim() ||
+    [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
+    null;
   return prisma.user.upsert({
     where: { clerkId: clerkUser.id },
     create: {

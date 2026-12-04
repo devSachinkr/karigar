@@ -36,27 +36,20 @@ export default function ExplorePage() {
           </p>
         </header>
         <div className="toolbar">
-          <label style={{ position: "relative" }}>
+          <label className="relative">
             <Search
               size={16}
-              style={{
-                position: "absolute",
-                left: 12,
-                top: 12,
-                color: "#809087",
-              }}
+              className="absolute left-[12px] top-[12px] text-[#809087]"
             />
             <input
-              className="search"
-              style={{ paddingLeft: 36 }}
+              className="search pl-[36px]"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search crafts or regions"
             />
           </label>
           <select
-            className="search"
-            style={{ minWidth: 180 }}
+            className="search min-w-[180px]"
             value={state}
             onChange={(e) => setState(e.target.value)}
           >
@@ -74,19 +67,13 @@ export default function ExplorePage() {
                   <img className="craft-image" src={craft.image} alt={craft.name}/>
                   <div className="craft-body">
                   <span className="pill">{craft.category}</span>
-                  <h3
-                    style={{
-                      fontFamily: "Georgia,serif",
-                      fontSize: 21,
-                      margin: "12px 0 5px",
-                    }}
-                  >
+                  <h3 className="font-[Georgia,_serif] text-[21px] mt-[12px] mb-[5px]">
                     {craft.name}
                   </h3>
-                  <p style={{ color: "#738078", fontSize: 13 }}>
+                  <p className="text-[#738078] text-[13px]">
                     {craft.region}, {craft.state}
                   </p>
-                  <p style={{ fontSize: 12, color: "#3e6755", marginTop: 12 }}>
+                  <p className="text-[12px] text-[#3e6755] mt-[12px]">
                     {craft.giStatus}
                   </p>
                   </div>
